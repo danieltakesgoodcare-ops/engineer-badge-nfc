@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "author": "engineer badge",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 110,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": 380,
+      "left": 140,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnA",
+      "top": 0,
+      "left": 130,
+      "attrs": {
+        "color": "blue",
+        "label": "A",
+        "key": "a"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnB",
+      "top": 0,
+      "left": 270,
+      "attrs": {
+        "color": "red",
+        "label": "B",
+        "key": "b"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "btnA:1.l",
+      "uno:GND.1",
+      "black",
+      [
+        "h-14",
+        "v0"
+      ]
+    ],
+    [
+      "btnA:1.r",
+      "btnB:1.l",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "btnA:2.r",
+      "uno:3",
+      "blue",
+      [
+        "h30",
+        "v0"
+      ]
+    ],
+    [
+      "btnB:2.l",
+      "uno:2",
+      "purple",
+      [
+        "h-33",
+        "v0"
+      ]
+    ],
+    [
+      "oled:GND",
+      "uno:GND.2",
+      "black",
+      [
+        "v-20",
+        "h0"
+      ]
+    ],
+    [
+      "oled:VCC",
+      "uno:5V",
+      "red",
+      [
+        "v-40",
+        "h0"
+      ]
+    ],
+    [
+      "oled:SCL",
+      "uno:A5",
+      "gold",
+      [
+        "v-20",
+        "h0"
+      ]
+    ],
+    [
+      "oled:SDA",
+      "uno:A4",
+      "green",
+      [
+        "v-40",
+        "h0"
+      ]
+    ]
+  ]
+}

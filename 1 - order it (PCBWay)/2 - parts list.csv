@@ -1,0 +1,22 @@
+﻿Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footprint,Type,LCSC part #,Notes
+1,"C1, C2",2,Samsung Electro-Mechanics,CL10A475KO8NNNC,capacitor 4.7uF,0603,SMD,C19666,
+2,"C3, C4",2,Samsung Electro-Mechanics,CL21A475KBQNNNE,capacitor 4.7uF 50V,0805,SMD,C98192,
+3,"C5, C15",2,Samsung Electro-Mechanics,CL10B104KB8NNNC,capacitor 100nF,0603,SMD,C1591,
+4,"C6, C7, C8, C9, C10, C11, C12, C13, C14",9,Samsung Electro-Mechanics,CL10A105KB8NNNC,capacitor 1uF 50V,0603,SMD,C15849,
+5,"D1, D2, D3",3,onsemi,MBR0530T1G,diode MBR0530,SOD-123,SMD,C82046,
+6,D4,1,Lite-On,LTST-C191KRKT,"LED red, lit while charging",0603,SMD,C125099,
+7,J1,1,Hirose,FH34SRJ-24S-0.5SH(50),"connector Screen ribbon, 24 pins",FH34SRJ-24S-0.5SH,SMD,C324726,"J1: Contacts on both sides, so the ribbon can't face the wrong way."
+8,J2,1,JST,S2B-PH-SM4-TB(LF)(SN),connector Battery 3.7 V,JST PH S2B-PH-SM4-TB,SMD,C295747,"J2: Pin 1 = battery plus, like Adafruit and SparkFun batteries."
+9,L1,1,Bourns,SRN4018-680M,inductor 68uH,Bourns-SRN4018,SMD,C2041717,
+10,"Q1, Q2, Q4",3,Diodes Incorporated,DMG2305UX-7,transistor DMG2305UX,SOT-23,SMD,C150470,
+11,Q3,1,Vishay,SI1308EDL-T1-GE3,transistor Si1308EDL,SOT-323,SMD,C469327,
+12,R1,1,Yageo,RC0603FR-07100KL,resistor 100k ohm,0603,SMD,C14675,
+13,"R2, R6",2,Yageo,RC0603FR-0710KL,resistor 10k ohm,0603,SMD,C98220,R2: Sets the charging current to 100 mA.
+14,R3,1,Yageo,RC0603FR-071KL,resistor 1k ohm,0603,SMD,C22548,
+15,"R4, R5",2,Yageo,RC0603FR-074K7L,resistor 4.7k ohm,0603,SMD,C99782,
+16,R7,1,Yageo,RC0603FR-073RL,resistor 3 ohm,0603,SMD,C137724,"R7: 3 ohm, measures the pump current."
+17,"SW1, SW2",2,Panasonic,EVQPUL02K,switch previous page / switch next page,Panasonic EVQPUL EVQPUC,SMD,C79175,
+18,SW3,1,SHOU HAN,MSK12C02,switch ON / OFF,Shouhan MSK12C02,SMD,C431540,SW3: PCM12SMTR from C&K fits too.
+19,U1,1,Raspberry Pi,SC0915,Raspberry Pi Pico,RaspberryPi Pico,SMD,,U1: The version without pin headers.
+20,U2,1,Microchip,MCP73831T-2ACI/OT,MCP73831 (4.2 V),SOT-23-5,SMD,C424093,
+21,U3,1,NXP,NT3H2211W0FTTJ,NT3H2211 (or NT3H2111),TSSOP-8 3x3mm,SMD,C2654822,U3: NT3H2111W0FTTJ works too.
