@@ -1,5 +1,9 @@
 # Engineer badge with e-paper and NFC
 
+**▶ [Watch the start-to-finish tour (MP4)](docs/tour.mp4)**
+
+[![Watch the Engineer Badge start-to-finish tour](docs/tour.jpg)](docs/tour.mp4)
+
 ![Front and back of the badge, drawn on the computer](how%20the%20finished%20badge%20looks.png)
 
 A name badge with an e-paper screen. Tap it with a phone and it opens the link of the page you see, even while the badge is switched off.
