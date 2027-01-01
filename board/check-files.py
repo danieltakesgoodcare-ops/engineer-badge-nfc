@@ -1,10 +1,18 @@
 """Tests the finished factory files themselves, without KiCad: draws the copper from the Gerber files, drills the holes and follows every connection.
 Run with a Python that has numpy, scipy and Pillow:  python check-files.py <folder or zip with the Gerber and drill files> [folder with parts list and positions]
 What should be joined comes from the list in check-circuit.py, which was written from the data sheets."""
-import collections, csv, math, pathlib, re, sys, zipfile
+import ast, collections, csv, math, operator, pathlib, re, sys, zipfile
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
+_OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
+def _safe_math(expr):
+    def _ev(node):
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)): return float(node.value)
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)): return +_ev(node.operand) if isinstance(node.op, ast.UAdd) else -_ev(node.operand)
+        if isinstance(node, ast.BinOp) and type(node.op) in _OPS: return _OPS[type(node.op)](_ev(node.left), _ev(node.right))
+        raise ValueError(f"Unsupported Gerber macro expression: {expr!r}")
+    return _ev(ast.parse(expr.strip(), mode="eval").body)
 S, X0, Y0, W, H = 50, 49, 49, 96, 62   # pixels per mm; window in the files' own millimetres (y down)
 src = pathlib.Path(sys.argv[1]); bad = []
 if src.suffix == ".zip": z = zipfile.ZipFile(src); F = {pathlib.PurePath(n).name: z.read(n).decode().replace("\r\n", "\n") for n in z.namelist() if not n.endswith("/")}
@@ -29,7 +37,7 @@ def draw(text):
         if k == "R": return poly([(x+i*p[0]/2, y+j*p[1]/2) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
         if k == "O": w, h = p[:2]; r = min(w, h); return stroke((x-(w-r)/2, y-(h-r)/2), (x+(w-r)/2, y+(h-r)/2), r)
         for q in mac[k]:   # shapes made of parts; the file has y up, this picture y down
-            v = [eval(re.sub(r"\$(\d+)", lambda m: repr(p[int(m[1])-1]), e).replace("x", "*"), {"__builtins__": {}}) for e in q.split(",")]
+            v = [_safe_math(re.sub(r"\$(\d+)", lambda m: repr(p[int(m[1])-1]), e).replace("x", "*")) for e in q.split(",")]
             t = math.radians(v[-1] if v[0] in (4, 20) else 0); turn = lambda a, b: (x+a*math.cos(t)-b*math.sin(t), y-(a*math.sin(t)+b*math.cos(t)))
             if v[0] == 4: poly([turn(v[3+2*i], v[4+2*i]) for i in range(int(v[2]))])
             elif v[0] == 1: blob(*turn(v[3], v[4]), v[2]/2)
